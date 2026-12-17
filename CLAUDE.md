@@ -60,7 +60,7 @@ Cloudflare Workers. Read [README.md](README.md) first.
 npm ci
 npm test                 # the build's checks and the Worker
 npm run build            # dist/; --offline skips reading the stores
-npm run news             # needs NOTION_TOKEN
+npm run news             # needs NOTION_TOKEN_SECRET
 npm run email-domains    # rebuilds the email domain registry from the feeds
 npx wrangler dev         # the built site and the Worker on http://localhost:8787
 ```

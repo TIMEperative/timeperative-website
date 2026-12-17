@@ -55,10 +55,10 @@ npx wrangler dev        # then open http://localhost:8787
 news from Notion as well:
 
 ```powershell
-$env:NOTION_TOKEN = "<the integration's secret>"
+$env:NOTION_TOKEN_SECRET = "<the connection's token>"
 npm run news
 npm run build
-Remove-Item Env:NOTION_TOKEN
+Remove-Item Env:NOTION_TOKEN_SECRET
 ```
 
 ## Deploy
@@ -67,12 +67,18 @@ Cloudflare Workers Builds deploys the production branch (`main`) on every
 push: Cloudflare dashboard, Workers & Pages, timeperative-website, Settings,
 Build. `npm ci` builds the site through the `prepare` script, so the default
 deploy command `npx wrangler deploy` finds `dist/` whatever the build command
-is. Set `NOTION_TOKEN` there as a build variable to include the news.
+is. Its build variables (Settings, Builds, Variables and secrets) reach the
+build only, never the running Worker: `NOTION_TOKEN_SECRET` (secret), the
+token of the Notion connection "timeperative-website", includes the news;
+`NOTION_TOKEN_KEY` (variable) is that connection's client ID, for reference.
+The Odoo values below are runtime secrets and do not belong there.
 
 News set to Publish in Notion needs a new build. The workflow `Site` rebuilds
 and deploys every three hours and on demand once the repository has the
 secrets `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"),
-`CLOUDFLARE_ACCOUNT_ID` and `NOTION_TOKEN`.
+`CLOUDFLARE_ACCOUNT_ID` (the youserpath account, `5779eaed5862a07691b53c2e1bf453da`,
+since 16 December 2026) and `NOTION_TOKEN_SECRET` (`NOTION_TOKEN`, the older
+name, is used while the new one is missing).
 
 To deploy by hand:
 
@@ -96,8 +102,8 @@ work and asks people to write to support.
 2. Set the secrets (PowerShell, in this folder):
 
 ```powershell
-npx wrangler secret put ODOO_URL       # https://erp.timeperative.com
-npx wrangler secret put ODOO_DB        # the database name
+npx wrangler secret put ODOO_URL       # https://erp.timeperative.com (without /odoo: the Worker adds /json/2/...)
+npx wrangler secret put ODOO_DB        # timeperative
 npx wrangler secret put ODOO_API_KEY   # the key from step 1
 ```
 

@@ -10,7 +10,8 @@
 # repository secrets exist (Settings > Secrets and variables > Actions):
 #   CLOUDFLARE_API_TOKEN   an account API token from the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account's ID
-#   NOTION_TOKEN           a Notion integration shared with "TIMEperative website content"
+#   NOTION_TOKEN_SECRET    the token of the Notion connection "timeperative-website"
+#                          (NOTION_TOKEN, the older name, is used while the new one is missing)
 name: Site
 on:
   push:
@@ -28,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      NOTION_TOKEN_SECRET: ${{ secrets.NOTION_TOKEN_SECRET }}
       NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
