@@ -1,6 +1,6 @@
 // News and release articles from Notion into content/news/notion/.
 //
-//   NOTION_TOKEN=... node scripts/notion-news.mjs [--strict]
+//   NOTION_TOKEN_SECRET=... node scripts/notion-news.mjs [--strict]
 //   node scripts/notion-news.mjs --if-token   (the site build: skips without a
 //                                              token, warns instead of failing)
 //
@@ -15,8 +15,11 @@
 // A row that breaks a rule (slug, titles, meta lengths, long dashes, the
 // sharp s in German) is left out and named on stderr; --strict makes that
 // fail. The folder is rewritten on every run, so a row set back to Draft or
-// Withdrawn disappears at the next build. The integration behind
-// NOTION_TOKEN must be shared with the database. Behind a proxy, set
+// Withdrawn disappears at the next build. NOTION_TOKEN_SECRET is the token of
+// the internal Notion connection "timeperative-website" (Read content only,
+// shared with the page TIMEperative and so with the database); the older name
+// NOTION_TOKEN is still read when the new one is not set. NOTION_TOKEN_KEY,
+// the connection's client ID, is not needed by the API. Behind a proxy, set
 // NODE_USE_ENV_PROXY=1. Node built-ins only.
 
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -31,7 +34,7 @@ const NOTION_VERSION = "2026-03-11"; // as acustique build/lib/notion.mjs
 const API = "https://api.notion.com/v1";
 const SEPARATORS = new Set(["deutsch", "german"]);
 
-const token = process.env.NOTION_TOKEN;
+const token = process.env.NOTION_TOKEN_SECRET || process.env.NOTION_TOKEN;
 
 async function call(method, path, body) {
   const res = await fetch(API + path, {
@@ -202,7 +205,7 @@ async function copyMedia(url, slug, n) {
 }
 
 async function main() {
-  if (!token) throw new Error("Set NOTION_TOKEN to an integration that the database TIMEperative website content is shared with.");
+  if (!token) throw new Error("Set NOTION_TOKEN_SECRET to an integration that the database TIMEperative website content is shared with.");
   rmSync(OUT, { recursive: true, force: true });
   rmSync(MEDIA, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -243,7 +246,7 @@ async function main() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const optional = process.argv.includes("--if-token");
   if (optional && !token) {
-    console.log("notion-news: no NOTION_TOKEN, the site is built without the news from Notion");
+    console.log("notion-news: no NOTION_TOKEN_SECRET, the site is built without the news from Notion");
   } else {
     // In the site build a Notion outage must not stop a deployment: warn, build without news.
     main().catch((error) => { console.error(error.message); process.exit(optional ? 0 : 1); });
