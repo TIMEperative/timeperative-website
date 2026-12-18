@@ -33,10 +33,11 @@ www.timeperative.com; timeperative.com redirects there.
 
 The download links never need a new build: the Worker reads `latest.json`
 and `latest-android.json` from each store in `src/site.json` and sends the
-visitor to the newest installer. The stores are TIMEperative/timeperative
-(from 1 November 2026) and Acunomic/timeperative (today); whichever has the
-newer release wins, so the move needs no change here. After the move, set
-`releasePage` in `src/site.json` to the new store's release page.
+visitor to the newest installer. The stores are TIMEperative/timeperative,
+where the app publishes from v0.1.0-alpha.21 on (timely-you D-190 c), and
+Acunomic/timeperative, where it published before; whichever has the newer
+release wins. `releasePage` in `src/site.json` is the new store's release
+page, where `/download/<platform>` sends people when no store answers.
 
 ## Run it on your PC (PowerShell)
 
