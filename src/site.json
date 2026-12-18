@@ -22,7 +22,7 @@
     { "id": "imprint", "path": "/imprint/" }
   ],
   "stores": ["TIMEperative/timeperative", "Acunomic/timeperative"],
-  "releasePage": "https://github.com/Acunomic/timeperative/releases",
+  "releasePage": "https://github.com/TIMEperative/timeperative/releases",
   "workerRoutes": ["/download/windows", "/download/android", "/waitlist", "/sync-access", "/converter-request"],
   "supportEmail": "support@timeperative.com"
 }
