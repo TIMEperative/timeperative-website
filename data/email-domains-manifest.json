@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "registry_version": "2026-11-15.1",
-  "built_at": "2026-11-15T18:51:51.848Z",
+  "registry_version": "2026-12-26.1",
+  "built_at": "2026-12-26T11:16:21.905Z",
   "ruleset_version": "converter-request-v1",
-  "row_count": 103420,
+  "row_count": 117640,
   "counts": {
     "by_type": {
-      "ALIAS": 57,
-      "DISPOSABLE": 98509,
+      "ALIAS": 58,
+      "DISPOSABLE": 112620,
       "ISP_PERSONAL": 4,
-      "WEBMAIL": 4850
+      "WEBMAIL": 4958
     },
     "by_type_and_confidence": {
       "ALIAS HIGH": 2,
-      "ALIAS MEDIUM": 55,
-      "DISPOSABLE HIGH": 1002,
-      "DISPOSABLE MEDIUM": 97507,
+      "ALIAS MEDIUM": 56,
+      "DISPOSABLE HIGH": 1004,
+      "DISPOSABLE MEDIUM": 111616,
       "ISP_PERSONAL HIGH": 4,
       "WEBMAIL HIGH": 7,
-      "WEBMAIL MEDIUM": 4843
+      "WEBMAIL MEDIUM": 4951
     }
   },
-  "registry_sha256": "sha256:49f706418dd701eda6e4210523c03e3741d671d3e1573303021a3191db172454",
+  "registry_sha256": "sha256:87f3c242193dd700f4c661784a007e3fdacd09a023ef91e08d04d1942dab03f7",
   "source_versions": {
-    "free-email-providers": "sha256:cbd32ff0f6302921631b49e687cf58d22ab8a7fcc4885e606a5777994b93fdf6",
-    "castle-disposable": "sha256:438a5a84028b03ab276428c02a98539ade88402cc1d94a94ad8ebd888acd0608",
-    "disposable-community": "sha256:ba19d6735fc2224db58d3eaa9bb294de43437a488133c4271fb07d0ad4436fc7",
-    "forwarding-combined": "sha256:9c6ec8501e8f18aa7d23cd268859ad5cde027f3b572f779dfb4aeba883dae570"
+    "free-email-providers": "sha256:cfdb5055c01acd35695408307e12e352578d8742aae4538c6f4e331e0a09c34f",
+    "castle-disposable": "sha256:c227d8d8a6dc17a11c96fc3e6f854c52e7ec72a64a4339448ac990b00bbfcd5d",
+    "disposable-community": "sha256:841021282085e0c5bfa16a528d340cd13103eae587762b70c9c8f29e4c80f69b",
+    "forwarding-combined": "sha256:a84f25a5073b3d085819fa440b18fa456cdef8f6f289670ef65864cb14c74309"
   },
   "source_counts": {
-    "free-email-providers": 33228,
+    "free-email-providers": 35115,
     "castle-disposable": 1000,
-    "disposable-community": 98465,
-    "forwarding-combined": 98527
+    "disposable-community": 112583,
+    "forwarding-combined": 112646
   },
   "sources": {
     "free-email-providers": {
@@ -57,10 +57,10 @@
     }
   },
   "conflicts": {
-    "free-provider-and-disposable": 28362,
+    "free-provider-and-disposable": 30139,
     "free-provider-and-alias": 18,
-    "castle-not-in-community": 42,
-    "override-differs-from-feeds": 3,
+    "castle-not-in-community": 33,
+    "override-differs-from-feeds": 5,
     "excluded": 0
   }
 }
